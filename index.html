@@ -88,6 +88,9 @@ nav a.l:hover{color:var(--act)}
 .area{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
 .area li{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
 .map svg{width:100%;height:auto;display:block}
+.me{margin:0;max-width:380px;justify-self:center;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:8px 8px 0 var(--wood)}
+.me img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.me figcaption{padding:10px 14px;font-size:14px;font-weight:700}
 .en{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .contact{background:var(--ink);color:var(--bg)}
 .contact p{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
@@ -277,23 +280,15 @@ footer a{color:var(--soft)}
   <div class="wrap two">
     <div>
       <h2>Über mich</h2>
-      <p>Ich heiße Mateo, bin Arzt aus Argentinien und lebe in Nürnberg. Möbel baue ich mit derselben Sorgfalt auf, die ich aus meinem Beruf kenne: genau arbeiten, gut zuhören, sauber hinterlassen.</p>
-      <p>Ich spreche Deutsch, Englisch und Spanisch und bin in Nürnberg und Umgebung mit öffentlichen Verkehrsmitteln unterwegs – mein Werkzeug habe ich immer dabei.</p>
+      <p>Ich heiße Mateo und bin Arzt aus Argentinien. Seit meinem Umzug nach Nürnberg lerne ich intensiv Deutsch, um hier meine ärztliche Approbation zu erhalten. Bis dahin arbeite ich als selbstständiger Möbelmonteur.</p>
+      <p>Möbel aufzubauen ist für mich nichts Neues: Schon während meines Medizinstudiums in Buenos Aires habe ich Schränke, Betten und Regale für Familie, Freunde und Nachbarn montiert – und mir damit einen Teil meines Studiums finanziert.</p>
+      <p>Aus der Medizin bringe ich mit, worauf es auch hier ankommt: Verantwortung, Pünktlichkeit und genaues Arbeiten. Ich höre zu, plane sorgfältig und hinterlasse alles sauber. Ich spreche Deutsch, Englisch und Spanisch und komme mit eigenem Werkzeug.</p>
       <ul class="area" aria-label="Einsatzgebiet"><li>Nürnberg</li><li>Fürth</li><li>Erlangen</li><li>Umgebung auf Anfrage</li></ul>
     </div>
-    <div class="map" aria-hidden="true">
-      <svg viewBox="0 0 420 300">
-        <rect x="0" y="0" width="420" height="300" rx="16" fill="var(--card)" stroke="var(--line)"/>
-        <path d="M40 230 C120 200 160 210 230 170 S350 120 390 70" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
-        <path d="M40 230 C120 200 160 210 230 170 S350 120 390 70" fill="none" stroke="var(--act)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
-        <circle cx="230" cy="170" r="70" fill="var(--wood)" opacity=".35"/>
-        <g font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="var(--ink)">
-          <circle cx="230" cy="170" r="10" fill="var(--act)"/><text x="248" y="196">Nürnberg</text>
-          <circle cx="150" cy="150" r="8" fill="var(--ink)"/><text x="96" y="132">Fürth</text>
-          <circle cx="170" cy="70" r="8" fill="var(--ink)"/><text x="186" y="64">Erlangen</text>
-        </g>
-      </svg>
-    </div>
+    <figure class="me">
+      <img src="img/mateo.jpg" width="640" height="800" alt="Mateo, Möbelmonteur in Nürnberg" loading="lazy">
+      <figcaption>Mateo · Möbelmontage Nürnberg</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -301,8 +296,8 @@ footer a{color:var(--soft)}
   <div class="wrap two">
     <div>
       <h2>Furniture assembly in English</h2>
-      <p>New to Nuremberg? I assemble IKEA and other flat-pack furniture – wardrobes, beds, desks, shelves – and help with moving. Fair prices, own tools, clear communication in English.</p>
-      <p><strong>¿Hablás español?</strong> También armo tus muebles y te ayudo con la mudanza en Núremberg, Fürth y Erlangen. Escribime por WhatsApp.</p>
+      <p>I'm Mateo, a doctor from Argentina learning German to get my medical licence recognised. Meanwhile I assemble IKEA and other flat-pack furniture – wardrobes, beds, desks, shelves – and help with moving. Fair prices, own tools, clear communication in English.</p>
+      <p><strong>¿Hablás español?</strong> También armo tus muebles y te ayudo con la mudanza en Núremberg, Fürth y Erlangen. Soy médico argentino y, mientras homologo mi título, trabajo de esto con mucha responsabilidad. Escribime por WhatsApp.</p>
     </div>
     <div>
       <a class="btn p" href="https://wa.me/4915129062970?text=Hi%20Mateo%2C%20I%20need%20help%20with%20furniture%20assembly." rel="noopener">Message me on WhatsApp</a>
