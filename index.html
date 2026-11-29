@@ -56,10 +56,24 @@ nav a.l:hover{color:var(--act)}
 .step{position:relative;padding-left:64px}
 .step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:850;font-size:20px}
 .step p{font-size:16px;color:var(--soft)}
-.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
-.gal figure{margin:0;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
-.gal figcaption{padding:10px 12px;font-size:14px;font-weight:600}
+.gal{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.gal button{all:unset;cursor:zoom-in;display:block;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line);transition:transform .15s}
+.gal button:hover{transform:translateY(-2px)}
+.gal button:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.gal img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;background:#ddd}
+.gal span{display:block;padding:10px 12px;font-size:14px;font-weight:600;color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,11,13,.94);display:none;flex-direction:column;align-items:center;justify-content:center;padding:56px 12px 20px}
+.lb.on{display:flex}
+.lb img{max-width:min(100%,1000px);max-height:calc(100vh - 130px);width:auto;height:auto;object-fit:contain;border-radius:8px;user-select:none}
+.lb p{color:#f1f1f1;margin:12px 0 0;font-size:15px;text-align:center}
+.lb button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:52px;height:52px;font-size:28px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:rgba(255,255,255,.25)}
+.lb button:focus-visible{outline:3px solid #f3c64f}
+.lb .x{top:12px;right:12px}
+.lb .pv{left:12px;top:50%;transform:translateY(-50%)}
+.lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+@media(max-width:860px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lb .pv,.lb .nx{top:auto;bottom:16px;transform:none}.lb img{max-height:calc(100vh - 170px)}}
 .wood{background:var(--wood);color:#1d1f22}
 .wood .card{background:#fffdf6;border-color:#e2b43c;color:#1d1f22}
 .wood .card p,.wood .soft{color:#4a4f55}
@@ -209,14 +223,18 @@ footer a{color:var(--soft)}
   <div class="wrap">
     <h2>Meine Arbeiten</h2>
     <p class="lead">Ein paar Möbel, die ich in Nürnberg und Umgebung aufgebaut habe.</p>
-    <div class="gal">
-      <figure><img src="img/wohnwand-weiss.jpg" alt="Wohnzimmer-Kombination in Hochglanz weiß" loading="lazy" width="1050" height="1400"><figcaption>Wohnzimmer-Kombination in Hochglanz weiß</figcaption></figure>
-      <figure><img src="img/kleiderschrank-gross.jpg" alt="Großer Schwebetürenschrank – Innenaufteilung" loading="lazy" width="1050" height="1400"><figcaption>Großer Schwebetürenschrank – Innenaufteilung</figcaption></figure>
-      <figure><img src="img/sideboard-weiss.jpg" alt="Sideboard mit drei Türen" loading="lazy" width="1050" height="1400"><figcaption>Sideboard mit drei Türen</figcaption></figure>
-      <figure><img src="img/schwebetuerenschrank.jpg" alt="Schwebetürenschrank, fertig montiert" loading="lazy" width="1050" height="1400"><figcaption>Schwebetürenschrank, fertig montiert</figcaption></figure>
-      <figure><img src="img/schrank-grau-offen.jpg" alt="Mehrzweckschrank mit Einlegeböden" loading="lazy" width="1050" height="1400"><figcaption>Mehrzweckschrank mit Einlegeböden</figcaption></figure>
-      <figure><img src="img/highboard-weiss.jpg" alt="Highboard mit vier Türen" loading="lazy" width="1050" height="1400"><figcaption>Highboard mit vier Türen</figcaption></figure>
+    <div class="gal" id="gal">
+      <button type="button" data-i="0" aria-label="Foto vergrößern: Wohnzimmer-Kombination in Hochglanz weiß"><img src="img/wohnwand-weiss.jpg" alt="Wohnzimmer-Kombination in Hochglanz weiß" loading="lazy" width="1050" height="1400"><span>Wohnzimmer-Kombination in Hochglanz weiß</span></button>
+      <button type="button" data-i="1" aria-label="Foto vergrößern: Sideboard mit drei Türen"><img src="img/sideboard-weiss.jpg" alt="Sideboard mit drei Türen" loading="lazy" width="1050" height="1400"><span>Sideboard mit drei Türen</span></button>
+      <button type="button" data-i="2" aria-label="Foto vergrößern: Sideboard – Innenansicht"><img src="img/sideboard-weiss-offen.jpg" alt="Sideboard – Innenansicht" loading="lazy" width="1050" height="1400"><span>Sideboard – Innenansicht</span></button>
+      <button type="button" data-i="3" aria-label="Foto vergrößern: Schwebetürenschrank, fertig montiert"><img src="img/schwebetuerenschrank.jpg" alt="Schwebetürenschrank, fertig montiert" loading="lazy" width="1050" height="1400"><span>Schwebetürenschrank, fertig montiert</span></button>
+      <button type="button" data-i="4" aria-label="Foto vergrößern: Schwebetürenschrank – Innenaufteilung"><img src="img/schwebetuerenschrank-offen.jpg" alt="Schwebetürenschrank – Innenaufteilung" loading="lazy" width="1050" height="1400"><span>Schwebetürenschrank – Innenaufteilung</span></button>
+      <button type="button" data-i="5" aria-label="Foto vergrößern: Großer Schwebetürenschrank – Korpus und Einteilung"><img src="img/kleiderschrank-gross.jpg" alt="Großer Schwebetürenschrank – Korpus und Einteilung" loading="lazy" width="1050" height="1400"><span>Großer Schwebetürenschrank – Korpus und Einteilung</span></button>
+      <button type="button" data-i="6" aria-label="Foto vergrößern: Highboard mit vier Türen"><img src="img/highboard-weiss.jpg" alt="Highboard mit vier Türen" loading="lazy" width="1050" height="1400"><span>Highboard mit vier Türen</span></button>
+      <button type="button" data-i="7" aria-label="Foto vergrößern: Mehrzweckschrank Betonoptik"><img src="img/schrank-grau-geschlossen.jpg" alt="Mehrzweckschrank Betonoptik" loading="lazy" width="1050" height="1400"><span>Mehrzweckschrank Betonoptik</span></button>
+      <button type="button" data-i="8" aria-label="Foto vergrößern: Mehrzweckschrank mit Einlegeböden"><img src="img/schrank-grau-offen.jpg" alt="Mehrzweckschrank mit Einlegeböden" loading="lazy" width="1050" height="1400"><span>Mehrzweckschrank mit Einlegeböden</span></button>
     </div>
+    <p class="note">Tippen Sie auf ein Foto, um es zu vergrößern.</p>
   </div>
 </section>
 
@@ -347,5 +365,30 @@ footer a{color:var(--soft)}
 
 <a class="wa" href="https://wa.me/4915129062970?text=Hallo%20Mateo%2C%20ich%20brauche%20Hilfe%20bei%20der%20M%C3%B6belmontage." rel="noopener" aria-label="Per WhatsApp schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Fotoansicht">
+  <button type="button" class="x" id="lbx" aria-label="Schließen">✕</button>
+  <button type="button" class="pv" id="lbp" aria-label="Vorheriges Foto">‹</button>
+  <img id="lbi" src="" alt="">
+  <p id="lbc"></p>
+  <button type="button" class="nx" id="lbn" aria-label="Nächstes Foto">›</button>
+</div>
+<script>
+{
+  const tiles=[...document.querySelectorAll('#gal button')];
+  const lb=document.getElementById('lb'),img=document.getElementById('lbi'),cap=document.getElementById('lbc');
+  let cur=0,last=null,sx=null;
+  const show=i=>{cur=(i+tiles.length)%tiles.length;const t=tiles[cur].querySelector('img');img.src=t.getAttribute('src');img.alt=t.alt;cap.textContent=t.alt+' ('+(cur+1)+'/'+tiles.length+')';};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus();};
+  const close=()=>{lb.classList.remove('on');document.body.style.overflow='';if(last)last.focus();};
+  tiles.forEach((b,i)=>b.addEventListener('click',()=>open(i)));
+  document.getElementById('lbx').addEventListener('click',close);
+  document.getElementById('lbp').addEventListener('click',()=>show(cur-1));
+  document.getElementById('lbn').addEventListener('click',()=>show(cur+1));
+  lb.addEventListener('click',e=>{if(e.target===lb)close();});
+  document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+  lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));sx=null;});
+}
+</script>
 </body>
 </html>
