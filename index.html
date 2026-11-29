@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Möbelmontage Nürnberg – Mateo Daniluk</title>
+<meta name="description" content="Möbelmontage in Nürnberg, Fürth und Erlangen: IKEA, POCO, XXXLutz, JYSK. Aufbau, Abbau und Umzugshilfe – zuverlässig, sauber, faire Preise. Deutsch, English, Español.">
+<style>
+/* VOICE  everyday trade, friendly and exact, like a well-made assembly sheet
+   IDEA   a furniture instruction sheet: line drawings, clear steps, parts list
+   PICTURE a wardrobe mid-assembly with drill, level and flat-pack box, drawn in two inks
+   COLOUR white sheet, charcoal ink, birch-wood yellow field, one cobalt accent for actions
+   TYPE   system sans (no external fonts, privacy), heavy titles, calm body
+   LAYOUT laptop: title + actions left, drawing right on a yellow field; phone: title, drawing, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16181b);--ink:light-dark(#1d1f22,#eef0f2);--soft:light-dark(#5b6168,#a9b0b8);--wood:light-dark(#f3c64f,#d9a92f);--woodd:light-dark(#d9a530,#a87f1c);--line:light-dark(#e4e6e9,#2c3036);--card:light-dark(#f7f7f8,#1f2226);--act:light-dark(#2348d8,#7b9bff);--acti:light-dark(#ffffff,#0e1220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:var(--act)}
+img,svg{max-width:100%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+h1,h2,h3{line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,54px);font-weight:850}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:800}
+h3{font-size:19px;font-weight:750;margin-bottom:.3em}
+p{margin:0 0 1em;max-width:68ch}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:12px max(5vw,16px)}
+.brand{font-weight:800;color:var(--ink);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
+.brand svg{width:30px;height:30px;flex:none}
+nav a.l{color:var(--ink);text-decoration:none;font-size:15px}
+nav a.l:hover{color:var(--act)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font-weight:700;text-decoration:none;font-size:16px;border:2px solid var(--act);white-space:nowrap}
+.btn.p{background:var(--act);color:var(--acti)}
+.btn.s{background:transparent;color:var(--act)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--woodd);outline-offset:3px}
+.btn svg{width:20px;height:20px;flex:none}
+.hero{background:linear-gradient(90deg,var(--bg) 0 50%,var(--wood) 50% 100%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;align-items:stretch}
+.hero .txt{padding:clamp(36px,5vw,72px) clamp(20px,4vw,56px) clamp(36px,5vw,72px) 0;padding-left:max(0px,calc(5vw - 0px))}
+.hero .pic{background:var(--wood);display:flex;align-items:flex-end;justify-content:center;padding:28px 16px 0}
+.hero .pic svg{width:100%;max-width:640px;height:auto;display:block}
+.lead{font-size:19px;color:var(--soft)}
+.stars{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin:4px 0 22px;text-decoration:none;color:var(--ink)}
+.stars span{color:#e0a400;letter-spacing:2px;font-size:20px}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0;margin:0;list-style:none;font-size:15px;color:var(--soft)}
+.facts li::before{content:"✓ ";color:var(--act);font-weight:800}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.card svg{width:46px;height:46px;margin-bottom:10px;color:var(--ink)}
+.card p{font-size:16px;color:var(--soft);margin:0}
+.steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));counter-reset:s}
+.step{position:relative;padding-left:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:46px;height:46px;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;font-weight:850;font-size:20px}
+.step p{font-size:16px;color:var(--soft)}
+.gal{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))}
+.gal figure{margin:0;border-radius:12px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.gal img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}
+.gal figcaption{padding:10px 12px;font-size:14px;font-weight:600}
+.wood{background:var(--wood);color:#1d1f22}
+.wood .card{background:#fffdf6;border-color:#e2b43c;color:#1d1f22}
+.wood .card p,.wood .soft{color:#4a4f55}
+.price{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.amt{font-size:clamp(34px,4vw,46px);font-weight:850;letter-spacing:-.02em;white-space:nowrap;line-height:1.1;margin:6px 0 4px}
+.note{font-size:14px;margin-top:18px}
+.revs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.rev blockquote{margin:0 0 12px;font-size:17px}
+.rev cite{font-style:normal;font-weight:700;font-size:15px}
+.rev .stars{margin:0 0 8px}
+.two{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
+.area{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.area li{border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.map svg{width:100%;height:auto;display:block}
+.en{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.contact{background:var(--ink);color:var(--bg)}
+.contact p{color:color-mix(in srgb,var(--bg) 78%,var(--ink))}
+.contact .btn.s{color:var(--bg);border-color:var(--bg)}
+.contact .btn.p{background:var(--wood);border-color:var(--wood);color:#1d1f22}
+.cl{display:grid;gap:6px;margin-top:20px;font-size:16px}
+.cl a{color:inherit}
+.legal{font-size:15px;color:var(--soft)}
+.legal h2{font-size:26px;color:var(--ink)}
+.legal h3{font-size:17px;color:var(--ink);margin-top:1.4em}
+.legal p{max-width:80ch}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:space-between}
+footer a{color:var(--soft)}
+.wa{position:fixed;right:16px;bottom:16px;z-index:6;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wa svg{width:32px;height:32px}
+@media(prefers-reduced-motion:no-preference){.drill{animation:spin 1.6s ease-in-out infinite alternate;transform-origin:430px 300px}}
+@keyframes spin{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media(max-width:860px){.hero{background:var(--bg)}.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .txt{padding:32px max(5vw,16px) 8px}.hero .pic{order:2;margin-top:8px}.hero .acts2{order:3}.two{grid-template-columns:minmax(0,1fr)}nav a.l{display:none}}
+@media(max-width:600px){body{font-size:16px}.btn{width:100%;justify-content:center}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Hauptnavigation">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Zum Seitenanfang">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6" fill="#f3c64f"/><path d="M9 23V10h6v13M17 23V10h6v13" fill="none" stroke="#1d1f22" stroke-width="2.4" stroke-linejoin="round"/><circle cx="13.5" cy="16.5" r="1.2" fill="#1d1f22"/><circle cx="18.5" cy="16.5" r="1.2" fill="#1d1f22"/></svg>
+      Mateo Daniluk · Möbelmontage
+    </a>
+    <a class="l" href="#leistungen">Leistungen</a>
+    <a class="l" href="#arbeiten">Arbeiten</a>
+    <a class="l" href="#preise">Preise</a>
+    <a class="l" href="#bewertungen">Bewertungen</a>
+    <a class="l" href="#english">English</a>
+    <a class="btn p" href="https://wa.me/4915129062970?text=Hallo%20Mateo%2C%20ich%20brauche%20Hilfe%20bei%20der%20M%C3%B6belmontage." rel="noopener">Anfrage</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="txt">
+      <h1>Möbelmontage in Nürnberg – schnell, sauber, zuverlässig</h1>
+      <p class="lead">Ich baue Ihre Möbel auf und ab: IKEA, POCO, XXXLutz, JYSK und mehr. Eigenes Werkzeug, faire Preise, Termine auch abends und samstags.</p>
+      <a class="stars" href="https://share.google/J9YyihapoVXqEhOkb" rel="noopener"><span aria-hidden="true">★★★★★</span> 5,0 auf Google</a>
+      <div class="acts">
+        <a class="btn p" href="https://wa.me/4915129062970?text=Hallo%20Mateo%2C%20ich%20brauche%20Hilfe%20bei%20der%20M%C3%B6belmontage." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>WhatsApp schreiben</a>
+        <a class="btn s" href="tel:+4915129062970">Anrufen: 01512 9062970</a>
+      </div>
+      <ul class="facts">
+        <li>Nürnberg, Fürth, Erlangen</li>
+        <li>Deutsch · English · Español</li>
+        <li>Festpreis nach Fotos</li>
+      </ul>
+    </div>
+    <div class="pic" aria-hidden="true">
+      <svg viewBox="0 0 560 420" role="img">
+        <defs>
+          <linearGradient id="wd" x1="0" x2="1"><stop offset="0" stop-color="#fbf6ea"/><stop offset="1" stop-color="#efe6d0"/></linearGradient>
+          <linearGradient id="bx" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c9935a"/><stop offset="1" stop-color="#b07b45"/></linearGradient>
+          <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#1d1f22" stroke-opacity=".12" stroke-width="3"/></pattern>
+        </defs>
+        <ellipse cx="290" cy="404" rx="270" ry="14" fill="#1d1f22" opacity=".14"/>
+        <rect x="0" y="398" width="560" height="22" fill="#d9a530"/>
+        <!-- wardrobe body -->
+        <g stroke="#1d1f22" stroke-width="4" stroke-linejoin="round">
+          <rect x="120" y="70" width="210" height="326" rx="4" fill="url(#wd)"/>
+          <rect x="120" y="70" width="210" height="326" rx="4" fill="url(#hatch)" opacity=".5"/>
+          <line x1="225" y1="70" x2="225" y2="396"/>
+          <rect x="132" y="82" width="86" height="300" rx="2" fill="#fffdf7"/>
+          <line x1="132" y1="150" x2="218" y2="150"/>
+          <line x1="132" y1="230" x2="218" y2="230"/>
+          <line x1="132" y1="300" x2="218" y2="300"/>
+          <line x1="240" y1="110" x2="318" y2="110"/>
+          <line x1="279" y1="110" x2="279" y2="128"/>
+          <path d="M268 128h22l-4 30h-14z" fill="#fffdf7"/>
+          <path d="M252 128h18l-3 26h-12z" fill="#fffdf7"/>
+        </g>
+        <!-- door leaning -->
+        <g stroke="#1d1f22" stroke-width="4" stroke-linejoin="round">
+          <path d="M338 120l70 -18 0 296 -70 0z" fill="#fbf6ea"/>
+          <circle cx="352" cy="262" r="5" fill="#1d1f22"/>
+          <rect x="346" y="140" width="8" height="18" rx="2" fill="#2348d8"/>
+          <rect x="346" y="350" width="8" height="18" rx="2" fill="#2348d8"/>
+        </g>
+        <!-- flat-pack box -->
+        <g stroke="#1d1f22" stroke-width="4" stroke-linejoin="round">
+          <path d="M20 330l74 -14 0 82 -74 0z" fill="url(#bx)"/>
+          <path d="M20 330l74 -14 14 8 -74 14z" fill="#d8a56b"/>
+          <path d="M94 316l14 8 0 74 -14 0z" fill="#a06d3a"/>
+          <path d="M38 352h38M38 366h28" stroke-width="3"/>
+        </g>
+        <!-- level -->
+        <g stroke="#1d1f22" stroke-width="4" stroke-linejoin="round">
+          <rect x="110" y="380" width="150" height="16" rx="3" fill="#2348d8"/>
+          <rect x="172" y="383" width="26" height="10" rx="5" fill="#bdf2c8"/>
+          <circle cx="185" cy="388" r="3" fill="#1d1f22" stroke="none"/>
+        </g>
+        <!-- drill -->
+        <g class="drill" stroke="#1d1f22" stroke-width="4" stroke-linejoin="round">
+          <path d="M420 270h80a14 14 0 0 1 14 14v18a14 14 0 0 1-14 14h-80z" fill="#2348d8"/>
+          <rect x="398" y="280" width="24" height="26" rx="3" fill="#1d1f22"/>
+          <line x1="398" y1="293" x2="360" y2="293" stroke-width="5"/>
+          <path d="M452 316l-10 56h40l4 -56z" fill="#2348d8"/>
+          <rect x="436" y="370" width="52" height="24" rx="4" fill="#1d1f22"/>
+          <rect x="470" y="276" width="30" height="8" rx="3" fill="#f3c64f" stroke="none"/>
+        </g>
+        <!-- screws -->
+        <g fill="#1d1f22">
+          <circle cx="300" cy="392" r="4"/><circle cx="314" cy="390" r="4"/><circle cx="326" cy="393" r="4"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="leistungen">
+  <div class="wrap">
+    <h2>Was ich für Sie aufbaue</h2>
+    <p class="lead">Möbel aus dem Möbelhaus oder online gekauft – ich kümmere mich um den kompletten Aufbau, bis alles steht und gerade ist.</p>
+    <div class="grid">
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="5" width="32" height="38" rx="2"/><line x1="24" y1="5" x2="24" y2="43"/><circle cx="20" cy="25" r="1.6" fill="currentColor"/><circle cx="28" cy="25" r="1.6" fill="currentColor"/></svg><h3>Kleiderschränke</h3><p>PAX, BRIMNES, Schwebetürenschränke und mehr – inklusive Türen, Schubladen und Einlegeböden.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M5 34V14M43 34V24M5 24h38v6H5z"/><rect x="9" y="18" width="10" height="6" rx="2"/></svg><h3>Betten</h3><p>Einzel-, Doppel- und Hochbetten, Bettgestelle mit Lattenrost und Bettkästen.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="6" width="36" height="36"/><line x1="6" y1="18" x2="42" y2="18"/><line x1="6" y1="30" x2="42" y2="30"/><line x1="24" y1="6" x2="24" y2="42"/></svg><h3>Regale & Kommoden</h3><p>KALLAX, MALM, HEMNES, Sideboards, TV-Möbel, Schreibtische und Stühle.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M6 20l18-12 18 12v20H6z"/><path d="M18 40V28h12v12"/></svg><h3>Umzugshilfe</h3><p>Möbel abbauen, tragen und in der neuen Wohnung wieder aufbauen. Ohne eigenes Fahrzeug – ideal, wenn der Transporter schon organisiert ist.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="10" y="8" width="20" height="34"/><path d="M30 14h8M38 10v8"/><circle cx="38" cy="14" r="2" fill="currentColor"/></svg><h3>Kippsicherung</h3><p>Hohe Schränke und Regale sichere ich auf Wunsch mit dem mitgelieferten Beschlag an der Wand – wichtig vor allem mit Kindern.</p></div>
+      <div class="card"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="10" width="32" height="24" rx="2"/><path d="M8 28l9-8 7 6 6-5 10 9"/></svg><h3>Bilder & Kleinigkeiten</h3><p>Bilder aufhängen, Möbel umstellen und kleine Handgriffe, wenn ich ohnehin vor Ort bin.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="arbeiten" style="padding-top:0">
+  <div class="wrap">
+    <h2>Meine Arbeiten</h2>
+    <p class="lead">Ein paar Möbel, die ich in Nürnberg und Umgebung aufgebaut habe.</p>
+    <div class="gal">
+      <figure><img src="img/wohnwand-weiss.jpg" alt="Wohnzimmer-Kombination in Hochglanz weiß" loading="lazy" width="1050" height="1400"><figcaption>Wohnzimmer-Kombination in Hochglanz weiß</figcaption></figure>
+      <figure><img src="img/kleiderschrank-gross.jpg" alt="Großer Schwebetürenschrank – Innenaufteilung" loading="lazy" width="1050" height="1400"><figcaption>Großer Schwebetürenschrank – Innenaufteilung</figcaption></figure>
+      <figure><img src="img/sideboard-weiss.jpg" alt="Sideboard mit drei Türen" loading="lazy" width="1050" height="1400"><figcaption>Sideboard mit drei Türen</figcaption></figure>
+      <figure><img src="img/schwebetuerenschrank.jpg" alt="Schwebetürenschrank, fertig montiert" loading="lazy" width="1050" height="1400"><figcaption>Schwebetürenschrank, fertig montiert</figcaption></figure>
+      <figure><img src="img/schrank-grau-offen.jpg" alt="Mehrzweckschrank mit Einlegeböden" loading="lazy" width="1050" height="1400"><figcaption>Mehrzweckschrank mit Einlegeböden</figcaption></figure>
+      <figure><img src="img/highboard-weiss.jpg" alt="Highboard mit vier Türen" loading="lazy" width="1050" height="1400"><figcaption>Highboard mit vier Türen</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band wood" id="ablauf">
+  <div class="wrap">
+    <h2>So einfach geht’s</h2>
+    <div class="steps">
+      <div class="step"><h3>Fotos schicken</h3><p class="soft">Per WhatsApp: Fotos der Kartons oder die IKEA-Artikelnummern, dazu Adresse und Wunschtermin.</p></div>
+      <div class="step"><h3>Angebot erhalten</h3><p class="soft">Sie bekommen schnell einen Festpreis oder eine klare Zeitschätzung – ohne versteckte Kosten.</p></div>
+      <div class="step"><h3>Aufbau & Abnahme</h3><p class="soft">Ich komme pünktlich mit Werkzeug, baue alles auf, prüfe Türen und Schubladen und lege die Verpackung zusammen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preise">
+  <div class="wrap">
+    <h2>Faire, klare Preise</h2>
+    <div class="price">
+      <div class="card"><h3>Stundensatz</h3><div class="amt">25 €</div><p>pro Stunde Arbeitszeit vor Ort.</p></div>
+      <div class="card"><h3>Festpreis</h3><div class="amt">nach Fotos</div><p>Für Standardmöbel nenne ich Ihnen vorab einen festen Preis.</p></div>
+      <div class="card"><h3>Mindestauftrag</h3><div class="amt">45 €</div><p>inklusive Anfahrt im Stadtgebiet Nürnberg, Fürth und Erlangen.</p></div>
+    </div>
+    <p class="note legal">Gemäß § 19 UStG wird keine Umsatzsteuer berechnet (Kleinunternehmerregelung). Alle Preise sind Endpreise. Bezahlung bar oder per Überweisung nach Abschluss der Arbeit.</p>
+  </div>
+</section>
+
+<section class="band" id="bewertungen" style="padding-top:0">
+  <div class="wrap">
+    <h2>Das sagen meine Kunden</h2>
+    <div class="revs">
+      <figure class="card rev"><div class="stars"><span aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>„Ein Umzug ist meistens mit viel Stress verbunden, aber dank Mateo lief alles absolut reibungslos.“</blockquote><cite>Diego M. · Google</cite></figure>
+      <figure class="card rev"><div class="stars"><span aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>„Er hat mir beim Aufbau meiner Möbel geholfen – alles hat bestens geklappt. Super nett, höflich und pünktlich!“</blockquote><cite>Shadi H. · Google</cite></figure>
+      <figure class="card rev"><div class="stars"><span aria-label="5 von 5 Sternen">★★★★★</span></div><blockquote>„Arbeitet sehr professionell und kümmert sich um alle Details. Sehr zu empfehlen!“</blockquote><cite>Eric G. · Google</cite></figure>
+    </div>
+    <p class="note"><a href="https://share.google/J9YyihapoVXqEhOkb" rel="noopener">Alle Bewertungen auf Google ansehen</a></p>
+  </div>
+</section>
+
+<section class="band" id="ueber-mich" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>Über mich</h2>
+      <p>Ich heiße Mateo, bin Arzt aus Argentinien und lebe in Nürnberg. Möbel baue ich mit derselben Sorgfalt auf, die ich aus meinem Beruf kenne: genau arbeiten, gut zuhören, sauber hinterlassen.</p>
+      <p>Ich spreche Deutsch, Englisch und Spanisch und bin in Nürnberg und Umgebung mit öffentlichen Verkehrsmitteln unterwegs – mein Werkzeug habe ich immer dabei.</p>
+      <ul class="area" aria-label="Einsatzgebiet"><li>Nürnberg</li><li>Fürth</li><li>Erlangen</li><li>Umgebung auf Anfrage</li></ul>
+    </div>
+    <div class="map" aria-hidden="true">
+      <svg viewBox="0 0 420 300">
+        <rect x="0" y="0" width="420" height="300" rx="16" fill="var(--card)" stroke="var(--line)"/>
+        <path d="M40 230 C120 200 160 210 230 170 S350 120 390 70" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"/>
+        <path d="M40 230 C120 200 160 210 230 170 S350 120 390 70" fill="none" stroke="var(--act)" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <circle cx="230" cy="170" r="70" fill="var(--wood)" opacity=".35"/>
+        <g font-family="system-ui,sans-serif" font-weight="800" font-size="17" fill="var(--ink)">
+          <circle cx="230" cy="170" r="10" fill="var(--act)"/><text x="248" y="196">Nürnberg</text>
+          <circle cx="150" cy="150" r="8" fill="var(--ink)"/><text x="96" y="132">Fürth</text>
+          <circle cx="170" cy="70" r="8" fill="var(--ink)"/><text x="186" y="64">Erlangen</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band en" id="english">
+  <div class="wrap two">
+    <div>
+      <h2>Furniture assembly in English</h2>
+      <p>New to Nuremberg? I assemble IKEA and other flat-pack furniture – wardrobes, beds, desks, shelves – and help with moving. Fair prices, own tools, clear communication in English.</p>
+      <p><strong>¿Hablás español?</strong> También armo tus muebles y te ayudo con la mudanza en Núremberg, Fürth y Erlangen. Escribime por WhatsApp.</p>
+    </div>
+    <div>
+      <a class="btn p" href="https://wa.me/4915129062970?text=Hi%20Mateo%2C%20I%20need%20help%20with%20furniture%20assembly." rel="noopener">Message me on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="kontakt">
+  <div class="wrap two">
+    <div>
+      <h2>Termin anfragen</h2>
+      <p>Schreiben Sie mir kurz, welche Möbel aufgebaut werden sollen und wann es Ihnen passt. Ich antworte in der Regel innerhalb weniger Stunden.</p>
+      <div class="acts">
+        <a class="btn p" href="https://wa.me/4915129062970?text=Hallo%20Mateo%2C%20ich%20brauche%20Hilfe%20bei%20der%20M%C3%B6belmontage." rel="noopener">WhatsApp schreiben</a>
+        <a class="btn s" href="tel:+4915129062970">Anrufen</a>
+      </div>
+    </div>
+    <div class="cl">
+      <div><strong>Telefon / WhatsApp:</strong> <a href="tel:+4915129062970">01512 9062970</a></div>
+      <div><strong>E-Mail:</strong> <a href="mailto:mateodaniluk1997@gmail.com">mateodaniluk1997@gmail.com</a></div>
+      <div><strong>Erreichbar:</strong> Mo–Sa, 8–20 Uhr</div>
+    </div>
+  </div>
+</section>
+
+<section class="band legal" id="impressum">
+  <div class="wrap">
+    <h2>Impressum</h2>
+    <p><strong>Angaben gemäß § 5 DDG</strong><br>
+    Mateo Daniluk – Möbelmontage<br>
+    Zweigstraße 8<br>
+    90439 Nürnberg<br>
+    Deutschland</p>
+    <p><strong>Kontakt</strong><br>
+    Telefon: 01512 9062970<br>
+    E-Mail: mateodaniluk1997@gmail.com</p>
+    <p><strong>Umsatzsteuer</strong><br>Kleinunternehmer gemäß § 19 UStG, daher kein Ausweis der Umsatzsteuer.</p>
+    <p><strong>Hinweis zu Markennamen</strong><br>Genannte Marken wie IKEA, POCO, XXXLutz oder JYSK dienen nur zur Beschreibung der Möbel, die ich aufbaue. Es besteht keine Kooperation oder Partnerschaft mit diesen Unternehmen.</p>
+
+    <h2 id="datenschutz" style="margin-top:1.4em">Datenschutzerklärung</h2>
+    <h3>Verantwortlicher</h3>
+    <p>Mateo Daniluk, Zweigstraße 8, 90439 Nürnberg, Telefon 01512 9062970, E-Mail mateodaniluk1997@gmail.com.</p>
+    <h3>Hosting</h3>
+    <p>Diese Website wird bei GitHub Pages gehostet (GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie Ihre IP-Adresse, Datum und Uhrzeit des Zugriffs und Browserinformationen, um die Seite auszuliefern und die Sicherheit zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Die Übermittlung in die USA erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">Datenschutzerklärung von GitHub</a>.</p>
+    <h3>Keine Cookies, kein Tracking</h3>
+    <p>Diese Website setzt keine Cookies, verwendet keine Analyse- oder Werbedienste und lädt keine externen Schriftarten.</p>
+    <h3>Kontaktaufnahme</h3>
+    <p>Wenn Sie mich per Telefon, E-Mail oder WhatsApp kontaktieren, verarbeite ich Ihre Angaben (z. B. Name, Telefonnummer, Adresse, Fotos der Möbel) ausschließlich zur Bearbeitung Ihrer Anfrage und zur Durchführung des Auftrags (Art. 6 Abs. 1 lit. b DSGVO). Steuerrechtlich relevante Unterlagen bewahre ich nach den gesetzlichen Fristen auf. Für die Nutzung von WhatsApp gelten zusätzlich die Datenschutzbestimmungen der WhatsApp Ireland Ltd.</p>
+    <h3>Ihre Rechte</h3>
+    <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht (BayLDA), Promenade 18, 91522 Ansbach.</p>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:24px">
+  <div class="wrap">
+    <span>© 2026 Mateo Daniluk – Möbelmontage Nürnberg</span>
+    <span><a href="#impressum">Impressum</a> · <a href="#datenschutz">Datenschutz</a></span>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/4915129062970?text=Hallo%20Mateo%2C%20ich%20brauche%20Hilfe%20bei%20der%20M%C3%B6belmontage." rel="noopener" aria-label="Per WhatsApp schreiben"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+
+</body>
+</html>
